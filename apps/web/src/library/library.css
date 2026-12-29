@@ -1,0 +1,265 @@
+.lib {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.lib :is(h1, h2) {
+  margin-bottom: 0;
+}
+.lib h2 {
+  font-size: 25px;
+}
+.lib :is(button:disabled) {
+  opacity: 0.43;
+  cursor: default;
+}
+.lib
+  :is(
+    .between,
+    .trailbar,
+    .trailbar span,
+    .shelf,
+    .shelf a,
+    .arrows,
+    .entries > a,
+    .shelf-tabs,
+    .shelf-tabs a,
+    .filters,
+    .chips,
+    .blank
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lib .between,
+.lib .shelf {
+  justify-content: space-between;
+}
+.lib :is(.wrap, .trailbar, .chips, .filters, .shelf-tabs) {
+  flex-wrap: wrap;
+}
+.lib .shelf-tabs {
+  margin: 18px 0 22px;
+  border-bottom: 1px solid var(--border);
+  gap: 7px;
+  padding-bottom: 7px;
+}
+.lib .shelf-tabs a {
+  padding: 7px 11px;
+  border-radius: 7px;
+  color: var(--muted);
+  font-weight: 550;
+  gap: 7px;
+}
+.lib .shelf-tabs a:hover { background: var(--nav); }
+.lib .shelf-tabs a[aria-current] {
+  background: var(--soft);
+  color: var(--accent);
+}
+.lib .sectionbar {
+  margin: 26px 0 14px;
+}
+.lib .trailbar,
+.lib .back,
+.lib .lnk {
+  color: var(--accent);
+  font-size: 13px;
+}
+.lib .back {
+  display: inline-block;
+  margin-bottom: 22px;
+}
+.lib .trailbar svg {
+  width: 13px;
+}
+.lib .shelves {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 12px;
+}
+.lib :is(.shelf, .entries, .context, .primary, .paper) {
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+.lib .shelf {
+  padding: 0 9px 0 16px;
+  gap: 5px;
+}
+.lib .shelf a {
+  padding: 17px 0;
+  flex: 1;
+  min-height: 74px;
+}
+.lib .shelf a > svg {
+  width: 23px;
+  height: 23px;
+  color: var(--accent);
+  fill: var(--soft);
+}
+.lib .shelf:hover {
+  border-color: var(--accent);
+}
+.lib .arrows {
+  gap: 0;
+}
+.lib .arrows button {
+  padding: 7px;
+  color: var(--muted);
+}
+.lib .arrows svg {
+  width: 15px;
+}
+.lib .chips {
+  gap: 5px;
+}
+.lib .chips > * {
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--soft);
+}
+.lib .entries {
+  margin-top: 15px;
+}
+.lib .entries > a {
+  padding: 14px 17px;
+  gap: 14px;
+}
+.lib .entries > a + a {
+  border-top: 1px solid var(--border);
+}
+.lib .entries > a:hover { background: var(--nav); }
+.lib .entries > a.selected { background: var(--soft); }
+.lib .entries > a > svg:last-child {
+  color: var(--faint);
+}
+.lib .entries > a .chips {
+  margin-left: auto;
+}
+.lib .glyph {
+  background: var(--nav);
+  color: var(--accent);
+  padding: 9px;
+  border-radius: 9px;
+}
+.lib .blank {
+  padding: 35px 18px;
+  color: var(--muted);
+  justify-content: center;
+}
+.lib .primary {
+  padding: 14px;
+  color: var(--accent);
+}
+.lib :is(select, textarea) {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 8px 10px;
+  max-width: 100%;
+  min-width: 0;
+  color: var(--ink);
+}
+.lib .filters .inputwrap {
+  flex: 1;
+  min-width: min(220px, 100%);
+}
+.lib.modal {
+  top: 6vh;
+  max-height: 88dvh;
+  max-width: calc(100vw - 24px);
+}
+.lib.modal h2 {
+  margin: 0 28px 18px 0;
+}
+.lib.modal form > * + *,
+.lib .context > * + * {
+  margin-top: 14px;
+}
+.lib.modal label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+.lib.modal label :is(select, input, textarea) {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  color: var(--ink);
+}
+.lib .work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(219px, 27%);
+  gap: 22px;
+  align-items: start;
+}
+.lib .context {
+  padding: 19px;
+}
+.lib .context p {
+  font-size: 13px;
+  margin-top: 5px;
+}
+.lib .context .between {
+  margin-top: 20px;
+}
+.lib .context button:not([data-slot]),
+.lib .shelf button:not([data-slot]),
+.lib .filing a {
+  font-size: 13px;
+  color: var(--accent);
+}
+.lib .filing {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+.lib .filing .actions {
+  margin-top: 4px;
+}
+.lib .eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--muted);
+}
+.lib .context button:hover,
+.lib .lnk:hover,
+.lib .back:hover {
+  text-decoration: underline;
+}
+@media (max-width: 830px) {
+  .lib .work {
+    grid-template-columns: 100%;
+  }
+  .lib .shelf-tabs a {
+    padding: 8px 5px;
+    gap: 4px;
+  }
+  .lib .shelf-tabs {
+    gap: 4px;
+    font-size: 13px;
+  }
+  .lib .entries > a .chips {
+    display: none;
+  }
+  .lib .entries > a > svg:last-child {
+    margin-left: auto;
+  }
+  .lib .filters select {
+    flex: 1 1 calc(50% - 5px);
+    max-width: calc(50% - 5px);
+  }
+  .lib .filters .dates {
+    min-width: 100px;
+  }
+  .lib .dates summary {
+    white-space: nowrap;
+  }
+  .lib .filters .inputwrap {
+    min-width: 100%;
+  }
+}

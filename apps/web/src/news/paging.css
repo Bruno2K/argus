@@ -1,0 +1,108 @@
+/* Fit complete rows between the page tools and the pager. */
+.body:has(.newsDesk[data-paged=true]) {display:flex; flex-direction:column; height:100dvh}
+.body:has(.newsDesk[data-paged=true]) > header {flex:none}
+main#content:has(.newsDesk[data-paged=true]) {flex:1;min-height:0;display:flex;flex-direction:column;padding-bottom:6px}
+.newsDesk[data-paged=true], .newsDesk[data-paged=true] :is(.reader,.newsLedger) {
+  display:flex;flex-direction:column;flex:1;min-height:0;gap:0;
+}
+.newsDesk[data-paged=true] :is(.newsSections,.mast,.deskSearch,.issueInfo,.ledgerHeader,.ledgerLabels,.storySelect) {flex:none}
+.newsDesk[data-paged=true] .newsSections {margin-bottom:8px}
+.newsDesk[data-paged=true] .reader .mast h1 {font-size:clamp(30px,4cqi,45px)}
+.newsDesk[data-paged=true] .deskSearch {padding-block:8px}
+.newsDesk[data-paged=true] .ledgerHeader {padding-block:6px 12px}
+.newsDesk[data-paged=true] .reader>.deskButton {align-self:flex-start;margin:0;min-height:34px}
+.newsDesk[data-paged=true] .reader .issueInfo {padding-block:0}
+.newsDesk[data-paged=true] .reader .issueInfo:has(.startPicking) {padding-bottom:12px}
+.newsDesk .fitRows {flex:1;position:relative;min-height:0;overflow-x:clip;overflow-y:auto;overscroll-behavior:contain}
+.newsDesk .fitRow {display:flow-root;width:100%}
+.newsDesk .fitRow[inert] {position:absolute;top:0;left:0;visibility:hidden;transform:translateX(-200vw)}
+.newsDesk .screenPager {
+  display:flex;align-items:center;gap:10px;flex:none;padding:8px 0;border-top:1px solid var(--border);
+  color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;
+}
+.newsDesk .screenPager span {margin-right:auto}
+.newsDesk .screenPager button {min-height:44px;padding-inline:12px;gap:5px}
+.newsDesk .reader .fitRows .story .newsMedia figcaption {font-size:11px}
+.newsDesk .reader .fitRows .story .newsMedia {align-self:center}
+.newsDesk .reader .fitRows .story {padding-block:10px}
+.newsDesk .reader .fitRows .story .storyBody h3 {font-size:clamp(19px,1.85cqi,24px)}
+.newsDesk .fitRows .ledgerRow {padding-block:11px}
+.newsDesk .reader .storySelect .startPicking, .newsDesk .reader .dailyMast .mastLine button.deskButton {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
+  font-size:14px;padding:8px 13px;width:auto;border:1px solid var(--border);border-radius:9px;
+  background:var(--panel);color:var(--accent);
+}
+.newsDesk .reader .dailyMast .mastLine button[aria-expanded=true],.newsDesk .reader .storySelect .startPicking:hover,
+.newsDesk .reader .dailyMast .mastLine button.deskButton:hover {background:var(--soft);border-color:var(--accent)}
+.newsDesk .reader .dailyMast .editionNavigation nav {padding-top:5px}
+.newsSheet .editionPicker>label {display:flex;align-items:center;gap:12px;font-weight:600;flex-wrap:wrap}
+.newsSheet .editionPicker input {flex:1}
+.newsSheet .issueDates {margin:16px 0;max-height:42dvh;overflow:auto}
+.newsSheet .issueDates a {display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;border-bottom:1px solid var(--border);padding:12px}
+.newsSheet .issueDates a:is(:hover,[aria-current]) {background:var(--soft);color:var(--accent)}
+.newsSheet .issueDates a small {grid-column:1;color:var(--muted);font-size:13px}
+.newsSheet .issueDates a span {grid-area:1/2/3/3;font-weight:600;font-size:13px}
+.newsDesk .reader .editionSearch {border-bottom:1px solid var(--border);gap:12px;padding:14px 0}
+.newsDesk .editionSearch>label {font-weight:600}
+.newsDesk .editionSearch .queryBox {max-width:620px}
+.newsDesk .editionSearch .queryBox button {display:flex;align-items:center;justify-content:center;gap:6px;width:auto;background:var(--accent);color:var(--panel);padding:0 14px;border-radius:8px}
+.newsDesk .reader .storySelect.picking {display:flex;align-items:center;justify-content:flex-start;gap:12px;flex-wrap:wrap;padding:6px 10px;border-radius:8px;background:var(--soft);border:none;margin-block:6px}
+.newsDesk .storySelect.picking .cancelPicks {margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px}
+.newsDesk .reader .storySelect.picking button {min-height:44px;gap:6px}
+.newsDesk .reader .storySelect.picking>span {font-weight:550;font-size:14px}
+.newsDesk .reader .storySelect button svg {display:block;width:17px;height:17px}
+.newsDesk .reader .story .storyTools label.storyPick {
+  display:inline-flex;align-items:center;gap:7px;position:relative;cursor:pointer;font-weight:600;padding:6px 10px;
+  background:var(--panel);border:1px solid var(--border);border-radius:8px;
+}
+.newsDesk .storyPick input {position:absolute;opacity:0;width:1px;height:1px}
+.newsDesk .storyPick:focus-within {outline:2px solid var(--accent);outline-offset:2px}
+.newsDesk .storyPick .pickBox {display:grid;place-items:center;width:18px;height:18px;border:1px solid currentColor;border-radius:5px}
+.newsDesk .storyPick:has(:disabled) {opacity:.55;cursor:default}
+.newsDesk .reader .story:has(.storyPick :checked) {background:var(--soft)}
+.newsDesk .reader .story .storyTools .storyPick:has(:checked) {border-color:var(--accent)}
+.newsDesk .reader .storyTools:has(.storyPick)>:is(button:not([aria-haspopup]),select) {display:none}
+.newsSheet .newsPinnedStories.reviewPicks li {grid-template-columns:64px minmax(0,1fr) 44px;align-items:center}
+.newsSheet .newsPinnedStories.reviewPicks .newsMedia {width:64px}
+.newsSheet .reviewPicks button {display:grid;place-items:center}
+.newsSheet .ideaSourcesTitle {font-size:15px;font-weight:600}
+@container newsletter (max-width:720px) {
+  .newsDesk .reader .dailyMast {grid-template-columns:1fr;gap:4px}
+  .newsDesk .reader .dailyMast .mastLine {grid-area:3/1}
+  .newsDesk .reader .dailyMast .mastLine>div {margin:0;width:100%;display:flex;flex-wrap:nowrap}
+  .newsDesk .reader .dailyMast .mastLine button.deskButton {flex:1;white-space:nowrap;padding-inline:6px}
+  .newsDesk .reader .dailyMast .editionNavigation nav {grid-area:4/1;justify-self:stretch;justify-content:space-between;padding:0}
+  .newsDesk .reader .dailyMast .editionNavigation time {grid-area:2/1}
+  .newsDesk .reader .editionSearch>label {width:100%}
+  .newsDesk .reader .editionSearch .queryBox {flex-basis:100%}
+  .newsDesk .reader .storySelect.picking {gap:4px;padding:4px}
+  .newsDesk .reader .storySelect.picking button {font-size:13px;padding-inline:8px}
+  .newsDesk .reader .storySelect.picking .cancelPicks span {display:none}
+  .newsDesk .reader .storySelect.picking>span {font-size:13px}
+  .newsDesk .reader .storySelect .startPicking {font-size:13px;padding-inline:8px;gap:4px}
+  .newsDesk .screenPager {gap:5px;padding-block:5px}
+  .newsDesk .screenPager button {font-size:13px;padding-inline:8px;gap:3px}
+  .newsDesk .fitRows .ledgerRow {gap:5px;padding-block:9px}
+  .newsDesk .reader .fitRows .story {padding-block:6px 2px}
+}
+@media(max-height:760px) {
+  .newsDesk[data-paged=true] .ledgerHeader {padding:0 0 6px}
+  .newsDesk[data-paged=true] .ledgerHeader h1 {font-size:32px}
+  .newsDesk[data-paged=true] .deskSearch {padding-block:5px}
+  .newsDesk[data-paged=true] .reader .mast {padding-bottom:4px}
+  .newsDesk[data-paged=true] .screenPager {padding-block:3px}
+}
+
+.newsDesk .reader .editionSearch .queryBox input:focus-visible {outline:none}
+.newsDesk .reader .newspaper[data-front=false]:has(>article:only-child) {grid-template-columns:minmax(0,1fr)}
+.newsDesk .reader .newspaper[data-front=false]>.leadStory:only-child {max-width:800px;width:100%;margin-inline:auto}
+.newsDesk .reader .dailyMast .mastLine button.deskButton {flex-direction:row}
+.newsDesk .reader .fitRows .story .whyStory {line-height:1.35}
+.newsDesk .reader .storySelect.picking .deskButton {display:inline-flex;align-items:center}
+@media(max-height:650px) {
+  .newsDesk[data-paged=true] .newsSections {margin-bottom:2px}
+  .newsDesk[data-paged=true] .ledgerHeader small,.newsDesk[data-paged=true] .watchHint {font-size:12px}
+  .newsDesk[data-paged=true] .reader .issueInfo>div:first-child {min-height:24px}
+  .newsDesk[data-paged=true] .reader .storySelect.picking {padding:1px 5px;margin-block:2px}
+  .newsDesk[data-paged=true] .reader .fitRows .story {padding-block:3px}
+}

@@ -1,0 +1,187 @@
+main#content:has(> .newsDesk) {padding-top:0}
+.newsDesk {
+  --print:'Baskerville Old Face',Baskerville,'Times New Roman',serif;
+  & .newsSections {border:0;margin-bottom:18px}
+  & .newsSectionLinks a{font-weight:500}
+  & .reader .mast {margin:0;padding-bottom:8px;border-bottom:2px solid var(--ink);align-items:center}
+  & .reader .mast h1, & .newsRegistryHeading h1, & .reader>.bar h2 {font:400 clamp(39px,4.8cqi,60px)/1 var(--print);letter-spacing:-.045em}
+  & .reader .dailyMast {grid-template-columns:auto 1fr auto;gap:0 4cqi}
+  & .reader .dailyMast h1 {font:400 clamp(37px,4.6cqi,59px)/1 var(--print);letter-spacing:-.04em}
+  & .reader .dailyMast .mastLine {grid-column:3;grid-row:1;align-self:start}
+  & .reader .mast .editionNavigation {display:contents}
+  & .reader .editionNavigation time {grid-column:2;grid-row:1;align-self:center;font:400 clamp(17px,2cqi,23px)/1.1 var(--print)}
+  & .reader .editionNavigation nav {grid-column:3;grid-row:1;align-self:end;justify-self:end;font-size:12px}
+  & .reader .issueInfo {align-items:center;justify-content:flex-end;margin:0 0 14px;border-bottom:1px solid var(--ink);gap:0 16px}
+  & .reader .issueTopic {width:auto;max-width:100%;min-height:44px;background:transparent;border:0;font-size:14px}
+  & .reader .pfilters, &>.pfilters {background:none;border:0;padding:0;justify-content:flex-start;flex-wrap:wrap}
+  & .pfilters .psearch {max-width:410px}
+  & .reader .newspaper .editionFront {grid-template-columns:minmax(0,58fr) minmax(0,42fr);gap:0;align-items:start}
+  & .reader .editionFront>.leadStory {grid-area:1/1;padding:0 4cqi 0 0;border:0}
+  & .issueRail {min-width:0;padding-left:2cqi;border-inline-start:1px solid var(--border)}
+  & .issueRail h2 {display:flex;align-items:baseline;justify-content:space-between;font:400 29px/1.25 var(--print);margin:0 0 8px}
+  & .issueRail h2 small {font:400 13px/1.3 var(--sans,sans-serif);color:var(--muted)}
+  & .reader .leadStory .sectionName {min-height:30px;font-size:12px;color:var(--muted)}
+  & .reader .leadStory .storyBody {display:flex;flex-direction:column;gap:14px}
+  & .reader .newspaper .leadStory .storyBody h3, & .reader.newsDetail .leadStory .storyBody h3 {font:400 clamp(33px,3.85cqi,54px)/1.01 var(--print);letter-spacing:-.035em;margin:0}
+  & .reader .newspaper .leadStory .newsMedia {width:100%;display:flex;align-items:center;gap:18px}
+  & .reader .newspaper .leadStory .newsMedia .newsSourceTile {aspect-ratio:4/1;padding:4%;border:0}
+  & .reader .leadStory .newsSourceTile>span {font-size:clamp(32px,5cqi,68px)}
+  & .reader .newspaper .leadStory .newsMedia:has(.newsPicture):not(:has(.newsWidePreview)){width:100%;background:var(--soft);padding:12px}
+  & .reader .newspaper .leadStory .newsMedia .newsPicture:not(.newsWidePreview) {width:auto;display:flex;align-items:center;gap:16px}
+  & .reader .newspaper .leadStory .newsPicture:not(.newsWidePreview) img {width:auto;height:auto;max-width:min(140px,38cqi);aspect-ratio:auto}
+  & .reader .leadStory .storyText {font:400 21px/1.35 var(--print);color:var(--ink)}
+  & .reader .leadStory .storyFoot {display:grid;gap:4px;margin-top:10px}
+  & .reader .story .storyTools {margin:0;display:flex;gap:6px;justify-content:flex-start;align-items:center}
+  & .reader .story .storyTools :is(button,label){margin:0;min-width:44px;min-height:44px;font:500 13px/1.25 var(--sans,sans-serif);color:var(--accent)}
+  & .reader .story .storyTools [aria-pressed=true] {color:var(--editorial)}
+  & .reader .story .storyTools svg {width:17px;height:17px}
+  & .reader .story .byline {font-size:13px;min-width:0;overflow-wrap:anywhere}
+  & .reader :is(.issueRail,.newsStream) .story {
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:3px 16px;padding:13px 0;
+    & .storyBody,& .storyFoot {display:contents}
+    & .sectionName:not(:has(.lucide-map-pin)), & .storyText {display:none}
+    & .sectionName,& .whyStory,&>p {grid-column:2;min-height:0;margin:0}
+    & .newsMedia {grid-area:1/1/4/2;align-self:start;width:clamp(86px,8.6cqi,112px)}
+    & .newsMedia :is(img,.newsSourceTile){aspect-ratio:1.65}
+    & .storyBody h3 {grid-area:1/2;align-self:end;font:400 clamp(20px,1.85cqi,26px)/1.12 var(--print);letter-spacing:-.018em}
+    & .byline {grid-area:2/2;align-self:start;padding:0}
+    & .storyTools {grid-area:1/3/3/4}
+  }
+  & .reader .newspaper .issueRail .story {
+    gap:3px 12px;
+    & .storyBody h3 {font:400 clamp(19px,1.65cqi,23px)/1.1 var(--print)}
+    & .newsMedia {width:clamp(72px,6.5cqi,92px)}
+    & .newsMedia :is(img,.newsSourceTile) {aspect-ratio:1.4}
+    & .storyTools>button:not([aria-haspopup]) {display:none}
+    & .storyTools {gap:0}
+  }
+  & .reader .newsStream .story .newsMedia {width:clamp(82px,8.6cqi,112px)}
+  & .reader .editionStoryColumns {margin-top:22px;border-top:1px solid var(--ink)}
+  & .reader .story[data-tone=world] .newsSourceTile {background:color-mix(in srgb,var(--panel),#719967 21%)}
+  & .reader .story[data-tone=tech] .newsSourceTile {background:color-mix(in srgb,var(--panel),#c78833 22%)}
+  & .reader .story[data-tone=culture] .newsSourceTile {background:color-mix(in srgb,var(--panel),#a084c6 22%)}
+}
+@container newsletter (max-width:960px) {
+  .newsDesk .reader .newsStream .story .storyTools button span {display:none}
+  .newsDesk .reader .dailyMast {gap:0 12px}
+  .newsDesk .reader .newspaper .issueRail .story {gap:3px 6px}
+}
+@container newsletter (max-width:720px) {
+  .newsDesk .reader .newspaper .editionFront {display:block}
+  .newsDesk .reader .editionFront>.leadStory {padding:0}
+  .newsDesk .issueRail {padding:12px 0 0;border:0;border-top:1px solid var(--ink)}
+  .newsDesk .reader .dailyMast {grid-template-columns:1fr auto}
+  .newsDesk .reader .dailyMast .mastLine {grid-column:2}
+  .newsDesk .reader .editionNavigation time {grid-area:2/1}
+  .newsDesk .reader .editionNavigation nav {grid-area:2/2}
+  .newsDesk .reader .issueInfo {justify-content:flex-start;gap:0 8px;margin-bottom:6px}
+  .newsDesk .reader .newsStream .story .storyTools {grid-area:auto/1/auto/-1;gap:4px;flex-wrap:wrap}
+  .newsDesk .reader .newsStream .story .storyTools button span {display:inline}
+  .newsDesk .reader .newsStream .story {grid-template-columns:auto minmax(0,1fr);gap:4px 10px}
+  .newsDesk .reader .newsStream .story .newsMedia {grid-row:1/3}
+  .newsDesk .reader .newspaper .leadStory .newsMedia .newsSourceTile {aspect-ratio:3.6}
+}
+@container newsletter (max-width:530px) {
+  .newsDesk .reader .dailyMast h1 {font-size:32px}
+  .newsDesk .reader .dailyMast .mastLine button {font-size:0;gap:0;width:44px;justify-content:center}
+  .newsDesk .reader .editionNavigation time {grid-column:1/-1}
+  .newsDesk .reader .editionNavigation nav {grid-area:3/1/4/-1;justify-self:start}
+  .newsDesk .reader .issueInfo>div:first-child {width:100%}
+  .newsDesk .reader .issueInfo .issueTopic {max-width:100px;padding-inline:0}
+  .newsDesk .reader .story .storyTools {flex-wrap:wrap}
+  .newsDesk .reader .issueRail .story:has(.storyPick) .storyTools {grid-area:3/2/4/-1}
+}
+@container newsletter (min-width:870px) {
+  .newsDesk .reader.newsDetail {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:5cqi;max-width:1180px;margin:auto;align-items:start}
+  .newsDesk .newsDetail>.bar {grid-column:1/-1}
+  .newsDesk .newsDetail .storyContext {display:contents}
+  .newsDesk .newsDetail .newsProvenance {grid-area:2/2/4/3}
+  .newsDesk .newsDetail .storyContext>section {grid-column:1}
+}
+.newsSheet.plan.finder .winTitle h2 {font:400 30px/1.1 Georgia,serif;letter-spacing:-.03em}
+.newsSheet.plan.finder .storyTools {flex-wrap:wrap;gap:8px}
+.newsSheet.plan.finder .storyTools button {display:flex;align-items:center;gap:6px;margin:0}
+.newsDesk .reader .dailyMast {grid-template-rows:auto auto}
+.newsDesk .reader .dailyMast h1,.newsDesk .reader .dailyMast .editionNavigation time {grid-row:1/3}
+.newsDesk .reader .dailyMast .editionNavigation nav {grid-row:2}
+.newsDesk .reader .dailyMast .editionNavigation nav a {display:inline-flex;align-items:center;min-height:24px}
+.newsDesk .reader .dailyMast .mastLine>div {gap:10px}
+.newsDesk .reader .sectionName {justify-content:flex-start}
+.newsDesk .reader .sectionName svg {margin:0}
+.newsDesk .reader .issueInfo {margin-bottom:0}
+.newsDesk .reader .newspaper .editionFront {margin-top:22px}
+.newsDesk .reader .pageStories.newsStream {border-top:0}
+.newsDesk .reader .newsStream .story .storyMore span {display:none}
+.newsDesk .reader .story .byline {line-height:1.35}
+.newsDesk .reader .newsStream .story .storyTools button[aria-pressed=true] {background:transparent}
+.newsDesk .reader.newsDetail .leadStory .newsSourceTile>span {font-size:27px}
+.newsDesk .reader.newsDetail .leadStory .newsMedia {width:100px}
+.newsDesk .reader.newsDetail .leadStory .newsMedia:has(.newsWidePreview) {width:100%}
+.newsDesk .newsAdminActions {padding-bottom:6px}
+@container newsletter (min-width:870px) {
+  .newsDesk .reader.newsDetail>.story.leadStory {grid-area:2/1}
+  .newsDesk .newsDetail .storyContext>section {grid-area:3/1}
+}
+@container newsletter (max-width:1020px) {
+  .newsDesk .reader .newspaper .editionFront {grid-template-columns:1fr 1fr}
+  .newsDesk .reader .issueInfo {gap:0 6px}
+  .newsDesk .reader .newspaper .issueRail .story .storyBody h3 {font-size:18px}
+  .newsDesk .reader .newspaper .issueRail .story {padding:9px 0}
+  .newsDesk .reader .issueRail .story .byline {font-size:12px}
+}
+@container newsletter (max-width:720px) {
+  .newsDesk .reader .dailyMast h1 {grid-row:1}
+  .newsDesk .reader .dailyMast .editionNavigation time {grid-row:2}
+  .newsDesk .reader .dailyMast .editionNavigation nav {grid-area:3/1/4/-1;justify-self:start}
+  .newsDesk .reader .dailyMast .editionNavigation nav a {min-height:36px}
+  .newsDesk .reader .newsStream .story:has(.storyMore) .storyTools {grid-area:3/1/4/-1;gap:2px}
+  .newsDesk .reader .newsStream .story .whyStory,.newsDesk .reader .newsStream .story>p {grid-column:1/-1}
+  .newsDesk .reader .newsStream .story .storyTools button:last-child span {display:none}
+  .newsDesk .reader .newsStream .story:has(select) .storyTools button span {display:none}
+  .newsDesk .reader .newsStream .story .storyTools {justify-content:space-between}
+  .newsDesk .reader .newsStream .story {padding-block:10px 3px}
+  .newsDesk .reader .issueInfo>div:first-child {width:auto}
+  .newsDesk .reader .issueInfo>div {font-size:12px;column-gap:7px}
+  .newsDesk .reader .newspaper .editionFront {margin-top:6px}
+  .newsDesk .reader[data-view=all] .pfilters>.psearch {order:-1;flex:1 1 70%}
+  .newsDesk .reader[data-view=all] .pfilters>button:first-of-type {order:-1}
+  .newsDesk .reader[data-view=all] .pfilters>select {flex:1 1 auto}
+  .newsDesk .reader .story .storyFoot .byline {width:auto}
+  .newsDesk .reader .newsStream .story .newsMedia {width:72px}
+  .newsDesk .reader .issueRail .story .storyTools:has(.storyPick) {grid-area:3/2/4/-1}
+  .newsDesk .reader .newsStream .story .storyTools:has(.storyPick) {flex-wrap:wrap}
+  .newsDesk .reader .issueInfo .storySelect {min-width:auto}
+  .newsDesk .reader .dailyMast .mastLine button svg {width:19px;height:19px}
+  .newsDesk .reader .dailyMast .mastLine button {min-height:44px}
+}
+
+.newsDesk .reader .newsStream .story .storyTools .storyMore {width:44px;min-height:44px;justify-content:center;margin:0}
+@container newsletter (max-width:720px) {
+  .newsDesk .reader .newsStream .story .storyTools {grid-area:auto/1/auto/-1}
+  .newsDesk .reader .newsStream .story .storyTools .storyMore {margin:0}
+}
+
+@container newsletter (max-width:530px) {
+  .newsDesk .reader .issueInfo .editionStatus summary,
+  .newsDesk .reader .issueInfo .issueTopic,
+  .newsDesk .reader .issueInfo .storySelect button {font-size:12px;gap:3px}
+  .newsDesk .reader .issueInfo .storySelect svg {display:none}
+}
+
+.newsSheet .newsSheetBody>.line>.newsSourceTile {
+  width:76px;
+  margin:0 12px 8px 0;
+  vertical-align:middle;
+}
+.newsSheet .newsSheetBody>.line {overflow-wrap:anywhere}
+.newsSheet .newsSheetBody>label:has(textarea,input:not([type=checkbox])),
+.newsSheet .newsSheetBody .line label:has(textarea) {
+  display:grid;
+  gap:6px;
+  margin-block:12px;
+  font-size:14px;
+}
+.newsSheet .newsSheetBody label textarea {display:block;width:100%;resize:vertical}
+.newsSheet .newsSheetFooter {display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.newsSheet .newsSheetFooter button {min-height:44px}
+.newsSheet .newsSheetFooter>.actions {width:100%}

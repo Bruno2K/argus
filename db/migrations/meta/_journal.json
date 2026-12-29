@@ -1,0 +1,91 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798243200000,
+      "tag": "0000_private_workspace",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798243201000,
+      "tag": "0001_owner_sessions",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798243202000,
+      "tag": "0002_knowledge",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798243203000,
+      "tag": "0003_rich",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798243204000,
+      "tag": "0004_discovery",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798243205000,
+      "tag": "0005_planning",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798243206000,
+      "tag": "0006_project_topics",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798243207000,
+      "tag": "0007_assistant",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798243208000,
+      "tag": "0008_client_work",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798243209000,
+      "tag": "0009_newsletters",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798243210000,
+      "tag": "0010_watchlist",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1798243211000,
+      "tag": "0011_story_notes",
+      "breakpoints": true
+    },
+    {"idx":12,"version":"7","when":1798243212000,"tag":"0012_research","breakpoints":true}
+  ]
+}

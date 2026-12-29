@@ -1,0 +1,10 @@
+*
+!package.json
+!package-lock.json
+!apps/
+!db/
+!scripts/
+**/node_modules/
+**/dist/
+**/.env*
+**/dist-preview/

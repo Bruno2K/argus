@@ -1,0 +1,39 @@
+{
+  "name": "@argus/api",
+  "private": true,
+  "version": "0.3.0-rc.1",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans": "^5.3.1",
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "@nestjs/swagger": "^11.2.0",
+    "@tiptap/core": "^3.35.3",
+    "@tiptap/extension-details": "^3.35.3",
+    "@tiptap/extension-list": "^3.35.3",
+    "@tiptap/extension-table": "^3.35.3",
+    "@tiptap/extension-unique-id": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "drizzle-orm": "^0.45.1",
+    "fast-xml-parser": "5.12.2",
+    "file-type": "^21.3.4",
+    "helmet": "^8.1.0",
+    "ipaddr.js": "2.5.0",
+    "minio": "^8.0.5",
+    "pdfkit": "^0.17.2",
+    "pg": "^8.16.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/pdfkit": "^0.17.7",
+    "@types/pg": "^8.15.0"
+  }
+}

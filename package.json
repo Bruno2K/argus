@@ -1,0 +1,36 @@
+{
+  "name": "argus-librarian",
+  "private": true,
+  "version": "0.3.0-rc.1",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "vitest run apps",
+    "test:integration": "npm run build -w @argus/api && vitest run tests/integration.test.ts",
+    "test:e2e": "playwright test",
+    "start:api": "node apps/api/dist/main.js",
+    "start:web": "node scripts/web.mjs",
+    "dev": "npm run dev -w @argus/web",
+    "db:migrate": "node apps/api/dist/migrate.js",
+    "setup": "node scripts/setup.mjs",
+    "preview:offline": "npm run build -w @argus/web -- --mode preview && node scripts/preview.mjs",
+    "test:large": "node tests/large-upgrade.cjs",
+    "test:upgrade": "node tests/upgrade.cjs",
+    "test:recovery": "node tests/recovery.cjs",
+    "test:editor": "node tests/editor-trial.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^24.0.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^4.0.0",
+    "esbuild": "0.28.2"
+  }
+}

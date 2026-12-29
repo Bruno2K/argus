@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="ar-title ar-desc">
+  <title id="ar-title">Argus Librarian — Cinema Red</title>
+  <desc id="ar-desc">An ivory paper boat sails along a brass trail toward a star.</desc>
+  <defs>
+    <radialGradient id="ar-sky" cx="52%" cy="44%" r="85%">
+      <stop stop-color="#842F3B"/>
+      <stop offset=".72" stop-color="#521B29"/>
+      <stop offset="1" stop-color="#521B29"/>
+    </radialGradient>
+    <linearGradient id="ar-glow" x1="0" y1="1" x2=".4" y2="0">
+      <stop stop-color="#E0A951"/>
+      <stop offset="1" stop-color="#F3C36B"/>
+    </linearGradient>
+    <linearGradient id="ar-page" x1="0" y1="0" x2=".77" y2="1">
+      <stop stop-color="#FFFCF1"/>
+      <stop offset="1" stop-color="#F9E6C9"/>
+    </linearGradient>
+    <linearGradient id="ar-crease" x1="0" y1="0" x2="1" y2=".2">
+      <stop stop-color="#F2CF96"/>
+      <stop offset="1" stop-color="#E6B974"/>
+    </linearGradient>
+    <filter id="ar-grain" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".425" numOctaves="3" seed="12" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values=".92 .92 .92 0 -1   .92 .92 .92 0 -1   .92 .92 .92 0 -1   0 0 0 1 0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".12"/></feComponentTransfer>
+      <feComposite in2="SourceAlpha" operator="in"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" rx="244" fill="url(#ar-sky)"/>
+  <g fill="url(#ar-glow)">
+    <path d="M778 80 795 205 863 159 815 226 925 241 815 256 863 323 795 277 778 401 761 277 693 323 741 256 631 241 741 226 693 159 761 205Z"/>
+    <path d="M157 313 169 355 211 367 169 379 157 421 145 379 103 367 145 355Z"/>
+    <circle cx="285" cy="273" r="12"/>
+    <circle cx="918" cy="402" r="11"/>
+    <path d="M99 907C270 658 720 855 922 541C762 873 316 727 99 907Z"/>
+  </g>
+  <g>
+    <path d="M113 526 349 562 488 322 636 507 851 428 721 674 296 756Z" fill="#F5EFE3"/>
+    <path d="M113 526 349 562 488 322 636 507 851 428 520 627Z" fill="url(#ar-crease)"/>
+    <path d="M113 526 349 562 336 584Z" fill="#F5EFE3"/>
+    <path d="M333 588 488 322 665 544 520 627Z" fill="#F8E1B9"/>
+    <path d="M488 322 665 544 520 627Z" fill="url(#ar-page)"/>
+    <path d="M113 526 520 623 381 739.6 296 756Z" fill="url(#ar-crease)"/>
+    <path d="M370 741.72 520 623 851 428 721 674Z" fill="url(#ar-page)"/>
+    <path d="M113 526 520 620 851 428 520 625Z" fill="#FFF8E6"/>
+  </g>
+  <rect width="1024" height="1024" rx="244" filter="url(#ar-grain)"/>
+</svg>

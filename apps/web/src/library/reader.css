@@ -1,0 +1,299 @@
+.lib article h1 {
+  margin: 10px 0 8px;
+  line-height: 1.12;
+}
+.lib article {
+  min-width: 0;
+}
+.lib .controls {
+  margin: 18px 0;
+}
+.lib .rail {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.lib .notice,
+.lib .toc {
+  border-radius: 10px;
+  padding: 15px 18px;
+  margin: 14px 0;
+  background: var(--soft);
+}
+.lib .notice .between {
+  margin-top: 9px;
+}
+.lib .toc {
+  background: var(--nav);
+  max-height: 230px;
+  overflow: auto;
+}
+.lib .toc summary {
+  font-weight: 550;
+  cursor: pointer;
+}
+.lib .toc a {
+  display: block;
+  padding-top: 7px;
+  color: var(--accent);
+}
+.lib .tools {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  border-radius: 13px 13px 0 0;
+  border-bottom: 1px solid var(--border);
+  padding: 7px;
+  display: flex;
+  flex-wrap: wrap;
+  z-index: 2;
+}
+.lib .tools button {
+  border-radius: 7px;
+  min-height: 37px;
+  min-width: 37px;
+  padding: 7px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+}
+.lib .tools button:hover,
+.lib .tools [aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--accent);
+}
+.lib .prose {
+  overflow-x: auto;
+}
+.lib .prose .tiptap {
+  line-height: 1.75;
+  font-size: 16px;
+  outline: none;
+  padding: clamp(16px, 3vw, 36px);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.lib .writing .tiptap {
+  min-height: 40vh;
+}
+.lib .prose .tiptap > * + * {
+  margin-top: 1em;
+}
+.lib .prose :is(h1, h2, h3, h4) {
+  line-height: 1.2;
+  margin-block: 1.3em 0.5em;
+  font-weight: 600;
+}
+.lib .prose h2 {
+  font-size: 28px;
+}
+.lib .prose h3 {
+  font-size: 20px;
+}
+.lib .prose .tiptap > :first-child {
+  margin-top: 0;
+}
+.lib .prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.lib .prose :is(ul, ol) {
+  list-style: revert;
+  padding-left: 1.5em;
+}
+.lib .prose ul[data-type='taskList'] {
+  list-style: none;
+  padding: 0;
+}
+.lib .prose [data-type='taskList'] li {
+  display: flex;
+  gap: 10px;
+}
+.lib .prose input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  vertical-align: middle;
+  accent-color: var(--accent);
+}
+.lib .prose blockquote {
+  border: 1px solid var(--border);
+  background: var(--nav);
+  padding: 0.6em 1em;
+  border-radius: 9px;
+  color: var(--muted);
+}
+.lib .prose pre {
+  padding: 16px;
+  background: var(--nav);
+  border-radius: 10px;
+  overflow: auto;
+  font-size: 14px;
+}
+.lib .prose :is(img, audio) {
+  max-width: 100%;
+  border-radius: 9px;
+}
+.lib .prose table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.lib .prose :is(th, td) {
+  border: 1px solid var(--border);
+  padding: 8px;
+  text-align: left;
+  min-width: 60px;
+}
+.lib .prose :is(th, .selectedCell) {
+  background: var(--nav);
+}
+.lib .prose .found {
+  background: var(--soft);
+  box-shadow: -4px 0 var(--accent);
+}
+.lib .prose [data-type='details'] {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px;
+}
+.lib .prose [data-type='details'] > button {
+  float: left;
+  height: 28px;
+  width: 30px;
+}
+.lib .prose [data-type='details'] > button:before {
+  content: '▸';
+}
+.lib .prose .is-open > button:before {
+  content: '▾';
+}
+.lib .prose summary {
+  font-weight: 600;
+  list-style: none;
+}
+.lib .sample {
+  max-height: 40vh;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 15px 0;
+}
+.lib .ProseMirror-selectednode {
+  outline: 2px solid var(--accent);
+}
+@media (max-width: 600px) {
+  .lib .tools {
+    flex-wrap: nowrap;
+    overflow: auto;
+  }
+  .lib .tools button {
+    flex: none;
+    min-width: 42px;
+    min-height: 44px;
+  }
+  .lib .context button {
+    min-height: 36px;
+  }
+  .lib .work {
+    gap: 16px;
+  }
+}
+.lib .versions {
+  max-height: 21vh;
+  overflow: auto;
+}
+.lib .versions > a,
+.lib .toc a {
+  display: block;
+  color: var(--accent);
+  padding-bottom: 9px;
+}
+.lib .compare {
+  margin: 14px 0;
+  max-height: 35vh;
+  overflow: auto;
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+.lib .compare div {
+  padding: 8px 12px;
+  margin: 4px 0;
+}
+.lib .compare .insert {
+  background: #13b47e20;
+  border: 1px solid #14a76c66;
+  border-radius: 7px;
+}
+.lib .compare .remove {
+  background: #e44c4720;
+  border: 1px solid #d1474466;
+  border-radius: 7px;
+}
+.lib .pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.lib .dates {
+  font-size: 13px;
+}
+.lib .dates[open] {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.lib .dates label {
+  display: inline-block;
+  margin: 5px;
+}
+.lib .dates input {
+  display: block;
+}
+.lib summary {
+  cursor: pointer;
+}
+.lib .excerpt {
+  font-size: 13px;
+  margin-top: 7px;
+  max-width: 70ch;
+}
+.lib mark {
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .lib .filters select {
+    flex: 1 1 45%;
+    max-width: calc(50% - 5px);
+  }
+  .lib .filters .dates {
+    flex: 1;
+  }
+  .lib article .controls {
+    gap: 6px;
+  }
+  .lib article .controls [data-slot] {
+    padding: 0 10px;
+  }
+}
+.lib .show-rail {
+  display: none;
+}
+@media (max-width: 830px) {
+  .lib .show-rail {
+    display: block;
+    margin-bottom: 14px;
+    text-align: left;
+  }
+  .lib article > .show-rail {
+    float: right;
+    margin-left: 8px;
+  }
+  .lib article h1 {
+    clear: both;
+  }
+}
